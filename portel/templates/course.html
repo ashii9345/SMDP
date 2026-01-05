@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/course.css' %}">
+
+{% if messages %}
+<div class="toast-container">
+    {% for message in messages %}
+        <div class="toast {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+<h2 class="title">Engineering Courses</h2>
+
+<table class="course-table">
+    <tr>
+        <th>Course Name</th>
+        <th>Description</th>
+        <th>Course Duration</th>
+        <th>Fees</th>
+        <th>Action</th>
+    </tr>
+
+    {% for c in cou %}
+    <tr>
+        <td>{{ c.course_name }}</td>
+        <td>{{ c.description }}</td>
+        <td>{{ c.course_duration }}</td>
+        <td>₹ {{ c.fees }}</td>
+        <td>
+            <form method="POST" action="{% url 'purchase' c.id %}">
+                {% csrf_token %}
+                <button type="submit" class="buy-btn">Purchase</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+setTimeout(() => {
+    document.querySelectorAll('.toast').forEach(toast => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 500);
+    });
+}, 2500);
+</script>
+
+
+{% endblock %}

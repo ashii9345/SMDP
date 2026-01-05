@@ -1,0 +1,42 @@
+.contact-container {
+    max-width: 600px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.contact-container h1 {
+    text-align: center;
+    color: #2c3e50;
+}
+.contact-container h3 {
+    color: #34495e;
+    margin-top: 20px;
+}
+.subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 20px;
+}
+.contact-info p {
+    margin: 10px 0;
+    font-size: 15px;
+}
+.contact-container ul {
+    padding-left: 20px;
+}
+.contact-container li {
+    margin-bottom: 8px;
+}
+hr {
+    border: none;
+    height: 1px;
+    background-color: #ddd;
+    margin: 20px 0;
+}
+.footer-note {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+}

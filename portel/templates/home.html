@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home | Student Portal{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+<div class="home-container">
+    <h1>Welcome to Student Portal</h1>
+
+    <p class="intro">
+        This portal helps students access courses, learning resources,
+        and important updates in one place.
+    </p>
+
+    <div class="features">
+        <div class="card">
+            <h3>📚 Courses</h3>
+            <p>Browse available courses and view details easily.</p>
+        </div>
+
+        <div class="card">
+            <h3>👤 Profile</h3>
+            <p>Manage your personal information and settings.</p>
+        </div>
+
+        <div class="card">
+            <h3>📞 Support</h3>
+            <p>Contact admin for help and support anytime.</p>
+        </div>
+    </div>
+
+    <div class="cta">
+        <a href="{% url 'course' %}" class="btn">View Courses</a>
+        <a href="{% url 'contacts' %}" class="btn btn-outline">Contact Us</a>
+    </div>
+</div>
+
+{% endblock %}

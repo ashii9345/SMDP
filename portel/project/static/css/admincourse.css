@@ -1,0 +1,133 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f8;
+    padding: 20px;
+    margin: 0;
+}
+
+
+h2 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+h3 {
+    color: #34495e;
+    margin-top: 20px;
+}
+
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: #ccc;
+    margin: 25px 0;
+}
+
+
+.course-form {
+    background-color: #ffffff;
+    padding: 20px;
+    max-width: 500px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.course-form input,
+.course-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.course-form textarea {
+    resize: vertical;
+    height: 80px;
+}
+
+.course-form button {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.course-form button:hover {
+    background-color: #1e8449;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #eef2f5;
+}
+
+
+.empty {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+}
+
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #3498db;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+}
+
+
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+.logout-form {
+    display: inline-block;
+    margin-left: 15px;
+}
+
+.logout-form button {
+    background-color: #555;
+}
+
+.logout-form button:hover {
+    background-color: #333;
+}

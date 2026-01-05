@@ -1,0 +1,172 @@
+body {
+    background: #f2f2f2;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 350px;
+    margin: 100px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #aaa;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0 15px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+
+
+
+
+
+
+
+
+.messages {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 420px;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+
+.messages p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 18px;
+    margin-bottom: 12px;
+
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    background: #ffffff;
+    color: #1f2937;
+
+    border-left: 4px solid;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+
+    animation: toastSlide 0.4s ease-out forwards;
+    pointer-events: auto;
+}
+
+
+.messages p::before {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.messages .success {
+    border-color: #22c55e;
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.messages .success::before {
+    content: "✔";
+}
+
+
+.messages .error {
+    border-color: #ef4444;
+    background: #fef2f2;
+    color: #7f1d1d;
+}
+
+.messages .error::before {
+    content: "✖";
+}
+
+
+.messages .warning {
+    border-color: #f59e0b;
+    background: #fffbeb;
+    color: #78350f;
+}
+
+.messages .warning::before {
+    content: "⚠";
+}
+
+
+.messages .info {
+    border-color: #3b82f6;
+    background: #eff6ff;
+    color: #1e3a8a;
+}
+
+.messages .info::before {
+    content: "ℹ";
+}
+
+
+@keyframes toastSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.messages {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 420px;
+    width: 100%;
+    z-index: 1000;
+}
+
+.message {
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    animation: toastSlide 0.4s ease-out;
+}
+
+
+.message.success { background: #ecfdf5; color: #065f46; }
+.message.error   { background: #fef2f2; color: #7f1d1d; }
+.message.warning { background: #fffbeb; color: #78350f; }
+.message.info    { background: #eff6ff; color: #1e3a8a; }

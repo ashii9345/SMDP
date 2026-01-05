@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'css/form.css' %}">
+</head>
+<body>
+
+<form method="POST" novalidate>
+    {% csrf_token %}
+
+    <div class="field">
+        <label>Username</label>
+        {{ form.Username }}
+    </div>
+
+    <div class="field">
+        <label>Email</label>
+        {{ form.Email }}
+    </div>
+
+    <div class="field">
+        <label>Password</label>
+        {{ form.Password }}
+    </div>
+
+    <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
+

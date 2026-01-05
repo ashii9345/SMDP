@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Course Management</title>
+
+    <link rel="stylesheet" href="{% static 'css/admincourse.css' %}">
+</head>
+<body>
+
+<h2>Course Management</h2>
+<hr>
+<h3>Add New Course</h3>
+<form method="POST" class="course-form">
+    {% csrf_token %}
+    <input type="text" name="course_name" placeholder="Course Name" required>
+    <textarea name="description" placeholder="Description" required></textarea>
+    <input type="text" name="course_duration" placeholder="Course Duration" required>
+    <input type="number" name="fees" placeholder="Fees" required>
+    <button type="submit">Add Course</button>
+</form>
+<hr>
+<h3>All Courses</h3>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Duration</th>
+        <th>Fees</th>
+        <th>Action</th>
+    </tr>
+
+    {% for c in courses %}
+    <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.course_name }}</td>
+        <td>{{ c.course_duration }}</td>
+        <td>₹ {{ c.fees }}</td>
+        <td>
+            <form method="POST" action="{% url 'admin_delete_course' c.id %}">
+                {% csrf_token %}
+                <button class="delete-btn" type="submit"
+                        onclick="return confirm('Are you sure?')">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5" class="empty">No courses found</td>
+    </tr>
+    {% endfor %}
+</table>
+<hr>
+<a class="btn" href="{% url 'new_admin' %}">Back to Admin Dashboard</a>
+<form method="POST" action="{% url 'logout' %}" class="logout-form">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+<hr>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<div class="container">
+    <h2>Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <label>Username</label>
+        {{ form.username }}
+
+        <label>Password</label>
+        {{ form.password }}
+
+        <button type="submit">Login<a href="{% url 'home'%}"></a></button>
+    </form>
+
+
+    <p class="register-text">
+        Don’t have an account?
+        <a href="{% url 'registration' %}">Register here</a>
+    </p>
+</div>
+{% if redirect_url %}
+<script>
+    
+    setTimeout(() => {
+        const box = document.getElementById("toast-messages");
+        if (box) {
+            box.style.opacity = "0";
+        }
+    }, 2500);
+
+    setTimeout(() => {
+        window.location.href = "{{ redirect_url }}";
+    }, 2000);
+</script>
+{% endif %}
+
+
+</body>
+</html>
+
+
+

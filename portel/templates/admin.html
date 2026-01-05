@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Page</title>
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+<h1>Admin Dashboard</h1>
+<hr>
+<h2>All Students</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>course</th>
+       
+        
+    </tr>
+{% for s in students %}
+<tr>
+    <td>{{ s.id }}</td>
+    <td>{{ s.Username }}</td>
+    <td>{{ s.Email }}</td>
+    <td>{% with has_course=False %}
+            {% for p in purchases %}
+                {% if p.std.id == s.id %}
+                    {{ p.cou.course_name }}
+                       
+                    {% with True as has_course %}{% endwith %}
+                {% endif %}
+            {% endfor %}
+
+            {% if not has_course %}
+                No course
+            {% endif %}
+        {% endwith %}
+    </td>
+    <td>
+    <form action="{% url 'status' s.id%}" method="POST">
+        {% csrf_token %}
+        {% if s.status == "active" %}
+            <button type="submit">Block</button>
+        {% else %}
+            <button type="submit">Unblock</button>
+        {% endif %}
+    </form>
+</td>
+<td>
+    <form action='{% url 'admin_delete_user' s.id %}' method="POST">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+
+    </form>
+</td>
+    
+</tr>
+{% endfor %}
+
+</table>
+<hr>
+<h2>All Courses</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Course Name</th>
+        <th>Duration</th>
+        <th>Fees</th>
+    </tr>
+
+    {% for c in courses %}
+    <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.course_name }}</td>
+        <td>{{ c.course_duration }}</td>
+        <td>₹ {{ c.fees }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No courses found</td>
+    </tr>
+    {% endfor %}
+</table>
+<hr>
+<a class="btn" href="{% url 'admin_course_page' %}">Go to Course Management</a>
+<form method="POST" action="{% url 'adminadd'%}"class="logout-form">
+     {% csrf_token %}
+    <button type="submit">ADMIN ADD</button>
+    </form>
+<form method="POST" action="{% url 'logout' %}" class="logout-form">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+<hr>
+
+</body>
+</html>

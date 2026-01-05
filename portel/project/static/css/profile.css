@@ -1,0 +1,133 @@
+
+.profile-container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+
+.student-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.student-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #38bdf8;
+    object-fit: cover;
+}
+
+
+.student-info h2 {
+    margin: 0;
+    color: #0f172a;
+}
+
+.student-info p {
+    margin: 6px 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+
+.edit-btn {
+    display: inline-block;
+    margin-top: 8px;
+    background-color: #38bdf8;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.edit-btn:hover {
+    background-color: #0ea5e9;
+}
+
+
+.section-title {
+    margin-top: 30px;
+    color: #0f172a;
+}
+
+
+.profile-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.profile-table th,
+.profile-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+.profile-table th {
+    background-color: #f8fafc;
+    font-weight: 600;
+}
+
+.delete-btn {
+    background-color: #ef4444;
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #dc2626;
+}
+
+.logout-btn {
+    background-color: #111827;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+.no-data {
+    text-align: center;
+    color: #6b7280;
+    margin-top: 20px;
+}
+.messages {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 400px;
+    width: 100%;
+    z-index: 1000;
+}
+.messages p {
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: white;
+    border-left: 4px solid;
+    font-weight: 500;
+}
+.messages .success {
+    border-color: #22c55e;
+    background: #ecfdf5;
+    color: #065f46;
+}
+.messages .error {
+    border-color: #ef4444;
+    background: #fef2f2;
+    color: #7f1d1d;
+}

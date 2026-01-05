@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact | Student Portal{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+
+<div class="contact-container">
+
+    <h1>Contact Us</h1>
+    <p class="subtitle">
+        We’re here to help you. Feel free to reach out to us anytime.
+    </p>
+
+    <div class="contact-info">
+        <p><strong>Email:</strong> studentportal@gmail.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Office Hours:</strong> Monday – Saturday (9:00 AM – 6:00 PM)</p>
+        <p><strong>Location:</strong> Kerala, India</p>
+    </div>
+
+    <hr>
+
+    <h3>Need Help?</h3>
+    <ul>
+        <li>Course-related queries</li>
+        <li>Payment and purchase issues</li>
+        <li>Login and account problems</li>
+        <li>Technical support</li>
+    </ul>
+
+    <hr>
+
+    <p class="footer-note">
+        Our support team will respond within <strong>24 hours</strong>.
+    </p>
+
+</div>
+{% endblock %}
+
